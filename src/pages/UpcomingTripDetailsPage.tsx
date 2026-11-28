@@ -860,49 +860,50 @@ ${data.additionalInformation || 'None provided'}
             Test preview · Use sample details. Booking emails are disabled. Please do not complete a Monzo payment.
           </p>
         )}
-        <section className="relative flex min-h-[330px] items-end overflow-hidden sm:min-h-[480px]">
-          <img src={IMAGES.aprilValThorens} alt="Snowboarder on the slopes at Val Thorens" className="absolute inset-0 h-full w-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-broskii-blue-900 via-black/25 to-transparent" />
-          <div className="relative mx-auto w-full max-w-5xl px-5 pb-8 pt-20 text-white sm:px-6">
-            <p className="text-sm font-bold uppercase tracking-widest">Bros ski trip</p>
-            <h1 className="mt-2 font-serif text-5xl font-bold sm:text-7xl">Val Thorens</h1>
-            <p className="mt-3 text-lg">10–17 April 2027 · French Alps</p>
-          </div>
-        </section>
+        <article aria-label="April Val Thorens trip" className="mx-4 mt-5 max-w-5xl overflow-hidden rounded-2xl border border-gray-300 bg-white sm:mx-6 lg:mx-auto">
+          <section className="relative flex min-h-[330px] items-end overflow-hidden sm:min-h-[480px]">
+            <img src={IMAGES.aprilValThorens} alt="Snowboarder on the slopes at Val Thorens" className="absolute inset-0 h-full w-full object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-t from-broskii-blue-900 via-black/25 to-transparent" />
+            <div className="relative w-full px-4 pb-5 pt-20 text-white sm:px-5 sm:pb-6">
+              <h1 className="font-serif text-5xl font-bold sm:text-7xl">Val Thorens</h1>
+              <p className="mt-3 text-lg">10–17 April 2027 · French Alps</p>
+            </div>
+          </section>
 
-        <section className="bg-primary-50">
-          <div className="mx-auto gap-6 px-5 py-5 sm:flex sm:max-w-5xl sm:items-center sm:justify-between sm:px-6">
+          <section className="bg-primary-50">
+            <div className="mx-auto gap-6 px-5 py-5 sm:flex sm:max-w-5xl sm:items-center sm:justify-between sm:px-6">
+              <div>
+                <p className="font-bold text-primary-700">Early Bird Price</p>
+                <p className="mt-1 flex items-baseline gap-3">
+                  <strong className="font-serif text-4xl text-gray-900">£1,299</strong>
+                  <del aria-label="Standard price £1,399" className="text-xl font-semibold text-gray-600 decoration-2">£1,399</del>
+                </p>
+                <p className="mt-2">£300 deposit to secure your place.</p>
+              </div>
+              <Link to="/booking/750245a7-4d5d-40ac-b0d5-a91673335728" className="mt-4 flex justify-center rounded-full bg-primary-600 px-8 py-4 font-bold text-white hover:bg-primary-700 sm:mt-0">Book your place</Link>
+            </div>
+          </section>
+
+          <section className="mx-auto max-w-5xl space-y-6 px-5 py-8 text-gray-700 sm:px-6">
+            <p className="text-lg">Stay at 4★ L’Oxalys in the heart of Val Thorens, with ski-in, ski-out access to the Three Valleys.</p>
             <div>
-              <p className="font-bold text-primary-700">Early Bird Price</p>
-              <p className="mt-1 flex items-baseline gap-3">
-                <strong className="font-serif text-4xl text-gray-900">£1,299</strong>
-                <del aria-label="Standard price £1,399" className="text-xl font-semibold text-gray-600 decoration-2">£1,399</del>
-              </p>
-              <p className="mt-2">£300 deposit to secure your place.</p>
+              <h2 className="font-serif text-3xl font-bold text-gray-900">What’s included</h2>
+              <div className="mt-4 space-y-3">
+                <IncludedItem>British Airways return flights from London Heathrow</IncludedItem>
+                <IncludedItem>23 kg checked baggage plus a cabin bag</IncludedItem>
+                <IncludedItem>Private coach transfers</IncludedItem>
+                <IncludedItem>4★ L’Oxalys ski-in, ski-out accommodation</IncludedItem>
+                <IncludedItem>Spa access</IncludedItem>
+                <IncludedItem>Full Three Valleys ski pass</IncludedItem>
+              </div>
             </div>
-            <Link to="/booking/750245a7-4d5d-40ac-b0d5-a91673335728" className="mt-4 flex justify-center rounded-full bg-primary-600 px-8 py-4 font-bold text-white hover:bg-primary-700 sm:mt-0">Book your place</Link>
-          </div>
-        </section>
+            <div><h2 className="font-serif text-3xl font-bold text-gray-900">Travel options</h2><p className="mt-2">Travelling from another UK airport or from overseas? Flexible travel options are available.</p></div>
+            <div><h2 className="font-serif text-3xl font-bold text-gray-900">Optional extras</h2><p className="mt-2">Ski and snowboard lessons are available at an additional cost.</p></div>
+          </section>
+        </article>
 
-        <section className="mx-auto max-w-5xl space-y-6 px-5 py-8 text-gray-700 sm:px-6">
-          <p className="text-lg">Stay at 4★ L’Oxalys in the heart of Val Thorens, with ski-in, ski-out access to the Three Valleys.</p>
-          <div>
-            <h2 className="font-serif text-3xl font-bold text-gray-900">What’s included</h2>
-            <div className="mt-4 space-y-3">
-              <IncludedItem>British Airways return flights from London Heathrow</IncludedItem>
-              <IncludedItem>23 kg checked baggage plus a cabin bag</IncludedItem>
-              <IncludedItem>Private coach transfers</IncludedItem>
-              <IncludedItem>4★ L’Oxalys ski-in, ski-out accommodation</IncludedItem>
-              <IncludedItem>Spa access</IncludedItem>
-              <IncludedItem>Full Three Valleys ski pass</IncludedItem>
-            </div>
-          </div>
-          <div><h2 className="font-serif text-3xl font-bold text-gray-900">Travel options</h2><p className="mt-2">Travelling from another UK airport or from overseas? Flexible travel options are available.</p></div>
-          <div><h2 className="font-serif text-3xl font-bold text-gray-900">Optional extras</h2><p className="mt-2">Ski and snowboard lessons are available at an additional cost.</p></div>
-        </section>
-
-        <section aria-label="January and family trips" className="mx-auto grid max-w-5xl gap-5 px-5 pb-10 sm:grid-cols-2 sm:px-6">
-          <article className="overflow-hidden rounded-2xl border border-gray-200 bg-white">
+        <section aria-label="January and family trips" className="mx-auto mt-8 grid max-w-5xl gap-6 px-4 pb-10 sm:grid-cols-2 sm:px-6">
+          <article className="overflow-hidden rounded-2xl border border-gray-300 bg-white">
             <img src={IMAGES.decemberFamily} alt="Family skiing in Les Arcs" className="h-40 w-full object-cover sm:h-48" />
             <div className="p-5">
               <span className="rounded-full bg-red-100 px-3 py-1 text-sm font-bold text-red-800">{familyEnquiriesOpen ? 'Family trip' : 'Sold out'}</span>
@@ -927,7 +928,7 @@ ${data.additionalInformation || 'None provided'}
               )}
             </div>
           </article>
-          <article className="overflow-hidden rounded-2xl border border-gray-200 bg-white">
+          <article className="overflow-hidden rounded-2xl border border-gray-300 bg-white">
             <img src={IMAGES.januaryValThorens} alt="Broskii ski group in Val Thorens" className="h-40 w-full object-cover sm:h-48" />
             <div className="p-5">
               <span className="rounded-full bg-red-100 px-3 py-1 text-sm font-bold text-red-800">{januarySoldOut ? 'Sold out' : 'Bros ski trip'}</span>
