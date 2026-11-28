@@ -36,6 +36,15 @@ const isNetlifyPreview = /^(deploy-preview-\d+|preview-trip-page-redesign)--/.te
 
 const BookingPage = () => {
   const { tripId } = useParams<{ tripId?: string }>();
+  useEffect(() => {
+    if (!isNetlifyPreview) return;
+    const url = new URL(window.location.href);
+    const key = new URLSearchParams(url.hash.slice(1)).get('booking-test');
+    if (!key) return;
+    sessionStorage.setItem('broskii-booking-test-key', key);
+    url.hash = '';
+    window.history.replaceState(window.history.state, '', url);
+  }, []);
 
   console.log('BookingPage tripId:', tripId);
 
@@ -206,11 +215,18 @@ const saveAfterWaiver = async () => {
 
   const data = getValues();
 
-  if (isNetlifyPreview && !/^broskii-test[+.-][^@]+@example\.com$/i.test(data.email.trim())) {
-    toast.error('Use a test email like broskii-test+april@example.com in this preview.');
-    setIsSavingBooking(false);
-    return false;
+  const isSampleEmail = /^broskii-test[+.-][^@]+@example\.com$/i.test(data.email.trim());
+  if (isNetlifyPreview && !isSampleEmail) {
+    const key = sessionStorage.getItem('broskii-booking-test-key') ?? '';
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(key));
+    const fingerprint = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+    if (fingerprint !== '51632d6c8d675185e26dd0e581276656c60052fcec61be589c8a463726400d64') {
+      toast.error('Open the authorised booking test link to use a real email address.');
+      setIsSavingBooking(false);
+      return false;
+    }
   }
+
 
   const transformedData = {
     trip_id: tripId ?? null,
@@ -249,7 +265,7 @@ const saveAfterWaiver = async () => {
 
   setHasSaved(true);
 
-  if (isNetlifyPreview) {
+  if (isNetlifyPreview && isSampleEmail) {
     setIsSavingBooking(false);
     return true;
   }
