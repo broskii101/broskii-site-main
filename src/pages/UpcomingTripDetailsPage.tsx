@@ -99,10 +99,6 @@ interface WaitlistFormInputs {
   phone: string;
 }
 
-interface PriorityListFormInputs {
-  email: string;
-}
-
 type SkiExperience =
   | 'never-skied'
   | 'beginner'
@@ -471,16 +467,6 @@ const UpcomingTripDetailsPage = () => {
      APRIL PRIORITY LIST FORM
      --------------------------------------------------------- */
 
-  const {
-    register: registerPriority,
-    handleSubmit: handlePrioritySubmit,
-    reset: resetPriorityForm,
-    formState: {
-      errors: priorityErrors,
-      isSubmitting: prioritySubmitting
-    }
-  } = useForm<PriorityListFormInputs>();
-
   /* ---------------------------------------------------------
      LOAD JANUARY AVAILABILITY
      --------------------------------------------------------- */
@@ -736,6 +722,7 @@ ${data.additionalInformation || 'None provided'}
 
   const closeWaitlist = () => {
     setShowWaitlistModal(false);
+    setShowFamilyInterest(false);
     setSelectedWaitlistTrip(null);
     resetWaitlistForm();
   };
@@ -782,13 +769,14 @@ ${data.additionalInformation || 'None provided'}
   };
 
   const onPrioritySubmit = async (
-    data: PriorityListFormInputs
+    data: WaitlistFormInputs
   ) => {
     try {
       const { error } = await supabase
         .from('trip_priority_list')
         .insert({
           trip_key: FAMILY_INTEREST_TRIP_KEY,
+          full_name: data.fullName.trim(),
           email: data.email.trim().toLowerCase()
         });
 
@@ -808,8 +796,7 @@ ${data.additionalInformation || 'None provided'}
       toast.success(
         'You’re on the list. We’ll email you when we announce our next family ski trip.'
       );
-      resetPriorityForm();
-      setShowFamilyInterest(false);
+      closeWaitlist();
     } catch (error) {
       console.error(error);
       toast.error(
@@ -887,7 +874,7 @@ ${data.additionalInformation || 'None provided'}
           <section className="mx-auto max-w-5xl space-y-6 px-5 py-8 text-gray-700 sm:px-6">
             <p className="text-lg">Stay at 4★ L’Oxalys in Val Thorens, in the French Alps, with ski-in, ski-out access to the Three Valleys.</p>
             <div>
-              <h2 className="font-serif text-3xl font-bold text-gray-900">What’s included</h2>
+              <h2 className="font-serif text-2xl font-semibold text-gray-900">What’s included</h2>
               <div className="mt-4 space-y-3">
                 <IncludedItem>British Airways return flights from London Heathrow</IncludedItem>
                 <IncludedItem>23 kg checked baggage plus a cabin bag</IncludedItem>
@@ -897,8 +884,8 @@ ${data.additionalInformation || 'None provided'}
                 <IncludedItem>Full Three Valleys ski pass</IncludedItem>
               </div>
             </div>
-            <div><h2 className="font-serif text-3xl font-bold text-gray-900">Travel options</h2><p className="mt-2">Travelling from another UK airport or from overseas? Flexible travel options are available.</p></div>
-            <div><h2 className="font-serif text-3xl font-bold text-gray-900">Optional extras</h2><p className="mt-2">Ski and snowboard lessons are available at an additional cost.</p></div>
+            <div><h2 className="font-serif text-2xl font-semibold text-gray-900">Travel options</h2><p className="mt-2">Travelling from another UK airport or from overseas? Flexible travel options are available.</p></div>
+            <div><h2 className="font-serif text-2xl font-semibold text-gray-900">Optional extras</h2><p className="mt-2">Ski and snowboard lessons are available at an additional cost.</p></div>
           </section>
         </article>
 
@@ -914,16 +901,10 @@ ${data.additionalInformation || 'None provided'}
                 <button type="button" onClick={() => setShowFamilyQuoteModal(true)} className={secondaryButton}>Request a quote</button>
               ) : (
                 <>
-                  <button type="button" onClick={() => setShowFamilyInterest(!showFamilyInterest)} aria-expanded={showFamilyInterest} className={secondaryButton}>
+                  <button type="button" onClick={() => setShowFamilyInterest(true)} aria-haspopup="dialog" className={secondaryButton}>
                     Keep me posted
                     <span className="block text-sm font-normal">Hear when we announce our next family trip.</span>
                   </button>
-                  {showFamilyInterest && <form onSubmit={handlePrioritySubmit(onPrioritySubmit)} className="mt-4 space-y-2">
-                    <label className="block font-bold" htmlFor="family-interest-email">Email address</label>
-                    <input id="family-interest-email" className="w-full rounded-lg border border-gray-400 px-3 py-2" type="email" required {...registerPriority('email', { required: 'Enter your email address' })} />
-                    {priorityErrors.email && <p role="alert" className="text-red-700">{priorityErrors.email.message}</p>}
-                    <button type="submit" disabled={prioritySubmitting} className={secondaryButton}>Register interest</button>
-                  </form>}
                 </>
               )}
             </div>
@@ -1487,8 +1468,7 @@ ${data.additionalInformation || 'None provided'}
             WAITLIST MODAL
             ================================================= */}
 
-        {showWaitlistModal &&
-          selectedWaitlistTrip && (
+        {(showFamilyInterest || (showWaitlistModal && selectedWaitlistTrip)) && (
             <motion.div
               initial={{
                 opacity: 0
@@ -1520,7 +1500,7 @@ ${data.additionalInformation || 'None provided'}
                   type="button"
                   onClick={closeWaitlist}
                   className="absolute right-4 top-4 rounded-full p-2 text-gray-400 transition hover:bg-gray-100 hover:text-gray-700"
-                  aria-label="Close waitlist form"
+                  aria-label={showFamilyInterest ? "Close family interest form" : "Close waitlist form"}
                 >
                   <X className="h-6 w-6" />
                 </button>
@@ -1529,19 +1509,19 @@ ${data.additionalInformation || 'None provided'}
                   <Users className="mx-auto h-10 w-10 text-primary-600" />
 
                   <h2 className="mt-4 font-serif text-3xl font-bold text-gray-900">
-                    Join the Waitlist
+                    {showFamilyInterest ? 'Keep me posted' : 'Join the Waitlist'}
                   </h2>
 
                   <p className="mt-3 leading-relaxed text-gray-600">
-                    {selectedWaitlistTrip.title} is
-                    currently sold out. We’ll contact you
-                    if a place becomes available.
+                    {showFamilyInterest
+                      ? 'Leave your name and email and we’ll let you know when we announce our next family ski trip.'
+                      : `${selectedWaitlistTrip?.title} is currently sold out. We’ll contact you if a place becomes available.`}
                   </p>
                 </div>
 
                 <form
                   onSubmit={handleWaitlistSubmit(
-                    onWaitlistSubmit
+                    showFamilyInterest ? onPrioritySubmit : onWaitlistSubmit
                   )}
                   className="mt-7 space-y-5"
                 >
@@ -1557,7 +1537,8 @@ ${data.additionalInformation || 'None provided'}
                         'fullName',
                         {
                           required:
-                            'Full name is required'
+                            'Full name is required',
+                          validate: value => Boolean(value.trim()) || 'Full name is required'
                         }
                       )}
                       className="w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-transparent focus:ring-2 focus:ring-primary-500"
@@ -1602,19 +1583,21 @@ ${data.additionalInformation || 'None provided'}
                     )}
                   </div>
 
-                  <div>
-                    <label className="mb-2 block text-sm font-semibold text-gray-700">
-                      <Phone className="mr-2 inline h-4 w-4" />
-                      Phone number
-                    </label>
+                  {!showFamilyInterest && (
+                    <div>
+                      <label className="mb-2 block text-sm font-semibold text-gray-700">
+                        <Phone className="mr-2 inline h-4 w-4" />
+                        Phone number
+                      </label>
 
-                    <input
-                      type="tel"
-                      {...registerWaitlist('phone')}
-                      className="w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-transparent focus:ring-2 focus:ring-primary-500"
-                      placeholder="Optional"
-                    />
-                  </div>
+                      <input
+                        type="tel"
+                        {...registerWaitlist('phone')}
+                        className="w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-transparent focus:ring-2 focus:ring-primary-500"
+                        placeholder="Optional"
+                      />
+                    </div>
+                  )}
 
                   <button
                     type="submit"
@@ -1626,7 +1609,7 @@ ${data.additionalInformation || 'None provided'}
                     <span>
                       {waitlistSubmitting
                         ? 'Joining…'
-                        : 'Join Waitlist'}
+                        : showFamilyInterest ? 'Register interest' : 'Join Waitlist'}
                     </span>
                   </button>
                 </form>
