@@ -857,7 +857,7 @@ ${data.additionalInformation || 'None provided'}
       <div className="min-h-screen overflow-x-hidden bg-gray-50">
         {/^(deploy-preview-\d+|preview-trip-page-redesign)--/.test(window.location.hostname) && (
           <p className="bg-primary-900 px-5 py-3 text-center text-sm font-bold text-white">
-            Test preview · Use sample details. Booking emails are disabled. Please do not complete a Monzo payment.
+            Test preview · Use sample details. Please stop before completing a Monzo payment.
           </p>
         )}
         <article aria-label="April Val Thorens trip" className="mx-4 mt-5 max-w-5xl overflow-hidden rounded-2xl border border-gray-300 bg-white sm:mx-6 lg:mx-auto">
