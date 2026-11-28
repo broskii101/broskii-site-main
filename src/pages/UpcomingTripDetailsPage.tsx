@@ -864,9 +864,9 @@ ${data.additionalInformation || 'None provided'}
           <section className="relative flex min-h-[330px] items-end overflow-hidden sm:min-h-[480px]">
             <img src={IMAGES.aprilValThorens} alt="Snowboarder on the slopes at Val Thorens" className="absolute inset-0 h-full w-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-broskii-blue-900 via-black/25 to-transparent" />
-            <div className="relative w-full px-4 pb-5 pt-20 text-white sm:px-5 sm:pb-6">
-              <h1 className="font-serif text-5xl font-bold sm:text-7xl">Val Thorens</h1>
-              <p className="mt-3 text-lg">10–17 April 2027 · French Alps</p>
+            <div className="relative w-full px-5 pb-5 pt-20 text-white sm:px-6 sm:pb-6">
+              <h1 className="font-serif text-4xl font-bold sm:text-7xl">Val Thorens</h1>
+              <p className="mt-1 text-base sm:text-lg">10–17 April 2027</p>
             </div>
           </section>
 
@@ -885,7 +885,7 @@ ${data.additionalInformation || 'None provided'}
           </section>
 
           <section className="mx-auto max-w-5xl space-y-6 px-5 py-8 text-gray-700 sm:px-6">
-            <p className="text-lg">Stay at 4★ L’Oxalys in the heart of Val Thorens, with ski-in, ski-out access to the Three Valleys.</p>
+            <p className="text-lg">Stay at 4★ L’Oxalys in Val Thorens, in the French Alps, with ski-in, ski-out access to the Three Valleys.</p>
             <div>
               <h2 className="font-serif text-3xl font-bold text-gray-900">What’s included</h2>
               <div className="mt-4 space-y-3">
