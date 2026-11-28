@@ -32,6 +32,8 @@ interface BookingForm {
 
   
 
+const isNetlifyPreview = /^(deploy-preview-\d+|preview-trip-page-redesign)--/.test(window.location.hostname);
+
 const BookingPage = () => {
   const { tripId } = useParams<{ tripId?: string }>();
 
@@ -204,6 +206,12 @@ const saveAfterWaiver = async () => {
 
   const data = getValues();
 
+  if (isNetlifyPreview && !/^broskii-test[+.-][^@]+@example\.com$/i.test(data.email.trim())) {
+    toast.error('Use a test email like broskii-test+april@example.com in this preview.');
+    setIsSavingBooking(false);
+    return false;
+  }
+
   const transformedData = {
     trip_id: tripId ?? null,
 
@@ -240,6 +248,11 @@ const saveAfterWaiver = async () => {
   }
 
   setHasSaved(true);
+
+  if (isNetlifyPreview) {
+    setIsSavingBooking(false);
+    return true;
+  }
 
   // 2️⃣ Send confirmation email (non-blocking)
   try {
