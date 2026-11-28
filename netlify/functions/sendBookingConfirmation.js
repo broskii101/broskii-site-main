@@ -55,6 +55,7 @@ export const handler = async (event) => {
     await resend.emails.send({
       from: 'Broskii <info@broskii.com>',
       to: [email],
+      scheduledAt: new Date(Date.now() + 15 * 60 * 1000).toISOString(),
       subject: 'Booking Confirmation & Next Steps',
       html: `
 <!DOCTYPE html>
