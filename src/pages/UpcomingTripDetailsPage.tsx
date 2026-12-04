@@ -23,6 +23,7 @@ import {
 import toast from 'react-hot-toast';
 
 import { supabase } from '../lib/supabaseClient';
+import { saveWebsiteSignup } from '../lib/saveWebsiteSignup';
 
 /* =========================================================
    CONSTANTS
@@ -736,14 +737,13 @@ ${data.additionalInformation || 'None provided'}
     }
 
     try {
-      const { error } = await supabase
-        .from('waitlist')
-        .insert({
-          trip_id: selectedWaitlistTrip.id,
-          full_name: data.fullName.trim(),
-          email: data.email.trim().toLowerCase(),
-          phone: data.phone?.trim() || null
-        });
+      const { error } = await saveWebsiteSignup({
+        source: 'waitlist',
+        tripId: selectedWaitlistTrip.id,
+        name: data.fullName,
+        email: data.email,
+        phone: data.phone,
+      });
 
       if (error?.code === '23505') {
         toast.error(
@@ -772,13 +772,12 @@ ${data.additionalInformation || 'None provided'}
     data: WaitlistFormInputs
   ) => {
     try {
-      const { error } = await supabase
-        .from('trip_priority_list')
-        .insert({
-          trip_key: FAMILY_INTEREST_TRIP_KEY,
-          full_name: data.fullName.trim(),
-          email: data.email.trim().toLowerCase()
-        });
+      const { error } = await saveWebsiteSignup({
+        source: 'familyInterest',
+        tripKey: FAMILY_INTEREST_TRIP_KEY,
+        name: data.fullName,
+        email: data.email,
+      });
 
       if (error?.code === '23505') {
         toast('You’re already on the list for this trip.');

@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { supabase } from '../lib/supabaseClient';
+import { saveWebsiteSignup } from '../lib/saveWebsiteSignup';
 import { Helmet } from 'react-helmet-async';
 import {
   Calendar,
@@ -230,6 +230,7 @@ const HomePage: React.FC = () => {
 
   // Newsletter
   const [email, setEmail] = useState('');
+  const [subscriberName, setSubscriberName] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
 
@@ -1121,13 +1122,14 @@ alt: "Broskii skier descending an Alpine slope while holding padel tennis racket
                 }
                 setIsSubmitting(true);
                 try {
-                  const { error } = await supabase.from('subscribers').insert([{ email }]);
+                  const { error } = await saveWebsiteSignup({ source: 'newsletter', email, name: subscriberName });
                   if (error) throw error;
                   setMessage({
                     type: 'success',
                     text: 'Subscribed — see you on the next drop.',
                   });
                   setEmail('');
+                  setSubscriberName('');
                 } catch {
                   setMessage({
                     type: 'error',
@@ -1138,7 +1140,16 @@ alt: "Broskii skier descending an Alpine slope while holding padel tennis racket
               }}
               className="flex flex-col sm:flex-row gap-3"
             >
-              {/* Input */}
+              <input
+                type="text"
+                aria-label="Name (optional)"
+                placeholder="Name (optional)"
+                autoComplete="name"
+                value={subscriberName}
+                onChange={(e) => setSubscriberName(e.target.value)}
+                disabled={isSubmitting}
+                className="min-w-0 flex-1 rounded-full border border-[#0092D1]/30 bg-white/90 px-4 py-3 text-gray-900"
+              />
               <input
                 type="email"
                 value={email}
@@ -1146,7 +1157,7 @@ alt: "Broskii skier descending an Alpine slope while holding padel tennis racket
                 onChange={(e) => setEmail(e.target.value)}
                 disabled={isSubmitting}
                 className="
-                  flex-1 px-4 py-3 
+                  min-w-0 flex-1 px-4 py-3
                   rounded-full 
                   border border-[#0092D1]/30 
                   bg-white/90 

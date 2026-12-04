@@ -3,7 +3,8 @@ import { useNavigate, useParams } from 'react-router-dom';
 
 import { motion } from 'framer-motion';
 import { useForm } from 'react-hook-form';
-import { supabase } from '../lib/supabaseClient'; // Adjust path if needed
+import { supabase } from '../lib/supabaseClient';
+import { saveWebsiteSignup } from '../lib/saveWebsiteSignup'; // Adjust path if needed
 import { CheckCircle, User, Mail, Phone, CreditCard, ArrowRight, Mountain, Plane, HelpCircle, Wallet, X, ArrowLeft, Package, GraduationCap, Bed, ShieldCheck, FileSignature as Signature } from 'lucide-react';
 import toast from 'react-hot-toast';
 
@@ -278,6 +279,7 @@ const saveAfterWaiver = async () => {
       body: JSON.stringify({
         fullName: data.fullName,
         email: data.email,
+        tripId,
         phone: data.phone,
         city: data.city,
         age: data.age,
@@ -410,14 +412,13 @@ const onWaitlistSubmit = async (data: WaitlistFormInputs) => {
   if (!tripId) return;
 
   try {
-    const { error } = await supabase.from('waitlist').insert([
-      {
-        trip_id: tripId,
-        full_name: data.fullName,
-        email: data.email,
-        phone: data.phone ?? null,
-      },
-    ]);
+    const { error } = await saveWebsiteSignup({
+      source: 'waitlist',
+      tripId,
+      name: data.fullName,
+      email: data.email,
+      phone: data.phone,
+    });
 
     if (error) {
       toast.error(error.message);

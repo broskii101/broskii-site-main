@@ -1,4 +1,5 @@
 import { Resend } from 'resend';
+import { saveResendContact } from '../lib/saveResendContact.js';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -51,6 +52,8 @@ export const handler = async (event) => {
       subject: `New Contact Message: ${subject}`,
       html,
     });
+
+    await saveResendContact({ name, email });
 
     return {
       statusCode: 200,

@@ -1,4 +1,5 @@
 import { Resend } from 'resend';
+import { saveResendContact } from '../lib/saveResendContact.js';
 const resend = new Resend(process.env.RESEND_API_KEY);
 
 export const handler = async (event) => {
@@ -866,6 +867,8 @@ Submitted: ${new Date().toLocaleString()}
 Full data also stored in Supabase.
       `,
     });
+
+    await saveResendContact({ name: fullName, email, tripId: formData.tripId });
 
     return {
       statusCode: 200,
