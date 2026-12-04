@@ -852,7 +852,9 @@ ${data.additionalInformation || 'None provided'}
             <div className="absolute inset-0 bg-gradient-to-t from-broskii-blue-900 via-black/25 to-transparent" />
             <div className="relative w-full px-5 pb-5 pt-20 text-white sm:px-6 sm:pb-6">
               <h1 className="font-serif text-4xl font-bold sm:text-7xl">Val Thorens</h1>
-              <p className="mt-1 text-base sm:text-lg">10–17 April 2027</p>
+              <p className="mt-1 text-base sm:text-lg">
+                <span className="font-semibold">Bros Trip</span> · 10–17 April 2027
+              </p>
             </div>
           </section>
 
